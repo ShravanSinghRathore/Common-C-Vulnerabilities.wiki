@@ -199,79 +199,105 @@ Dereferencing a null pointer involves accessing memory through a pointer that ha
 * Check for null pointers before dereferencing
 * Use static analysis tools
 
-8. Stack Smashing
-What Is It?
+# 8. Stack Smashing
+
+**What Is It?**
+
 Stack smashing occurs when a buffer overflow corrupts the stack, potentially overwriting the return address and executing arbitrary code.
 
-Impact:
+**Impact:**
 
-Arbitrary code execution
-Application crashes
-Example:
+* Arbitrary code execution
+* Application crashes
+* Example:
 
-c
-Copy code
-void vulnerable_function(char *input) {
-    char buffer[100];
-    strcpy(buffer, input); // Potential stack smashing
-}
-Mitigation:
 
-Use stack canaries and other compiler protections
-Avoid unsafe functions
-9. Off-by-One Errors
-What Is It?
+`void vulnerable_function(char *input) {`
+
+    `char buffer[100];`
+
+    `strcpy(buffer, input); // Potential stack smashing`
+
+`}`
+
+**Mitigation:**
+
+* Use stack canaries and other compiler protections
+* Avoid unsafe functions
+
+# 9. Off-by-One Errors
+
+**What Is It?**
+
 Off-by-one errors occur when an operation or loop iterates one too many or one too few times, potentially leading to buffer overflows or underflows.
 
-Impact:
+**Impact:**
 
-Data corruption
-Buffer overflows
-Example:
+* Data corruption
+* Buffer overflows
+* Example:
 
-c
-Copy code
-void process_array(int *arr, int size) {
-    for (int i = 0; i <= size; i++) { // Off-by-one error
-        printf("%d\n", arr[i]);
-    }
-}
-Mitigation:
 
-Carefully review loop boundaries
-Use automated tools to check for boundary issues
-10. Unchecked Return Values
-What Is It?
+`void process_array(int *arr, int size) {`
+
+    `for (int i = 0; i <= size; i++) { // Off-by-one error`
+
+        `printf("%d\n", arr[i]);`
+
+    `}`
+
+`}`
+
+
+**Mitigation:**
+
+* Carefully review loop boundaries
+* Use automated tools to check for boundary issues
+
+# 10. Unchecked Return Values
+
+**What Is It?**
+
 Failing to check the return values of functions can lead to unnoticed errors and unexpected behavior.
 
-Impact:
+**Impact:**
 
-Unhandled errors
-Application crashes
+* Unhandled errors
+* Application crashes
+
 Example:
 
-c
-Copy code
-void read_file(const char *filename) {
-    FILE *file = fopen(filename, "r");
-    // Check return value for NULL to handle errors
-    char buffer[100];
-    fread(buffer, sizeof(char), 100, file); // No check for errors
-}
-Mitigation:
 
-Always check function return values
-Implement proper error handling
-11. Misuse of Dangerous Functions
-What Is It?
+`void read_file(const char *filename) {`
+
+    `FILE *file = fopen(filename, "r");`
+
+    `// Check return value for NULL to handle errors`
+
+    `char buffer[100];`
+
+    `fread(buffer, sizeof(char), 100, file); // No check for errors`
+
+`}`
+
+**Mitigation:**
+
+* Always check function return values
+* Implement proper error handling
+
+# 11. Misuse of Dangerous Functions
+
+**What Is It?**
+
 Certain C functions, such as gets(), scanf(), and strcat(), are inherently unsafe due to lack of bounds checking and can lead to vulnerabilities.
 
-Impact:
+**Impact:**
 
-Buffer overflows
-Arbitrary code execution
+* Buffer overflows
+* Arbitrary code execution
+
 Example:
-
+3
 c
 Copy code
 void unsafe_input() {

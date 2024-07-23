@@ -16,8 +16,11 @@ Buffer overflows can lead to arbitrary code execution, where an attacker injects
 **Example:**
 
 `void unsafe_copy(char *src) {`
+
     `char buffer[10];`
+
     `strcpy(buffer, src); // No bounds checking`
+
  `}`
 
 **Mitigation:**
@@ -29,44 +32,57 @@ Buffer overflows can lead to arbitrary code execution, where an attacker injects
 # 2. Format String Vulnerabilities
 
 **What Is It?**
+
 Format string vulnerabilities arise when user-controlled input is passed directly to formatting functions (e.g., printf) without proper validation.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 Such vulnerabilities can allow attackers to read or write memory locations, potentially leading to arbitrary code execution or information leakage.
 
-Example:
+**Example:**
 
-c
-Copy code
-void print_user_input(char *input) {
-    printf(input); // Unsafe, user input is used directly
-}
-Mitigation:
 
-Always use format specifiers with printf functions. For example, printf("%s", input);.
-Validate and sanitize all user inputs.
-3. Use After Free
 
-What Is It?
+`void print_user_input(char *input) {`
+
+    `printf(input); // Unsafe, user input is used directly`
+
+`}`
+
+**Mitigation:**
+
+* Always use format specifiers with printf functions. For example, printf("%s", input);.
+* Validate and sanitize all user inputs.
+
+# 3. Use After Free
+
+**What Is It?**
+
 Use after free occurs when a program continues to use a memory location after it has been freed. This can lead to unexpected behavior or crashes.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 It can result in data corruption, crashes, or arbitrary code execution if the freed memory is reallocated and overwritten with malicious data.
 
-Example:
+**Example:**
 
-c
-Copy code
-void example() {
-    char *data = malloc(100);
-    free(data);
-    strcpy(data, "This is unsafe"); // Accessing freed memory
-}
-Mitigation:
 
-Set pointers to NULL after freeing them.
-Use memory management tools like Valgrind to detect use-after-free issues.
-4. Integer Overflows
+`void example() {`
+
+    `char *data = malloc(100);`
+
+    `free(data);`
+
+    `strcpy(data, "This is unsafe"); // Accessing freed memory`
+
+`}`
+
+**Mitigation:**
+
+* Set pointers to NULL after freeing them.**
+* Use memory management tools like Valgrind to detect use-after-free issues.**
+
+# 4. Integer Overflows
 
 What Is It?
 Integer overflow happens when an arithmetic operation results in a value that exceeds the maximum limit of the data type, wrapping around to a lower value.

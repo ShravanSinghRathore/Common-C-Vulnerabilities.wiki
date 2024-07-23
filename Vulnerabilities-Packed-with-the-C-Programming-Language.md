@@ -3,30 +3,32 @@
 
 The C programming language, known for its efficiency and control over system resources, remains a cornerstone of modern software development. Its widespread use spans operating systems, embedded systems, and high-performance applications. However, C's power comes with inherent risks, as its features can also lead to severe vulnerabilities if not handled correctly. This blog delves into the vulnerabilities commonly associated with C programming, highlighting how they arise, their impact, and best practices to mitigate them.
 
-1. Buffer Overflows
+# 1. Buffer Overflows
 
-What Is It?
+**What Is It?**
+
 Buffer overflow occurs when a program writes more data to a buffer than it can hold, overwriting adjacent memory. This often results from unsafe functions that do not perform bounds checking.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 Buffer overflows can lead to arbitrary code execution, where an attacker injects malicious code into the memory space. This vulnerability can crash programs, corrupt data, or create backdoors for further exploitation.
 
-Example:
+**Example:**
 
-c
-Copy code
 void unsafe_copy(char *src) {
     char buffer[10];
     strcpy(buffer, src); // No bounds checking
 }
-Mitigation:
 
-Use safer functions like strncpy() instead of strcpy().
-Implement bounds checking manually.
-Employ modern compilers with built-in buffer overflow protections, like stack canaries and Address Space Layout Randomization (ASLR).
-2. Format String Vulnerabilities
+**Mitigation:**
 
-What Is It?
+* Use safer functions like strncpy() instead of strcpy().
+* Implement bounds checking manually.
+* Employ modern compilers with built-in buffer overflow protections, like stack canaries and Address Space Layout Randomization (ASLR).
+
+# 2. Format String Vulnerabilities
+
+**What Is It?**
 Format string vulnerabilities arise when user-controlled input is passed directly to formatting functions (e.g., printf) without proper validation.
 
 Why Is It Dangerous?

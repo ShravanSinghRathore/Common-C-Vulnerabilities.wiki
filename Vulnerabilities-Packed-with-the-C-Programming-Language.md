@@ -84,66 +84,84 @@ It can result in data corruption, crashes, or arbitrary code execution if the fr
 
 # 4. Integer Overflows
 
-What Is It?
+**What Is It?**
+
 Integer overflow happens when an arithmetic operation results in a value that exceeds the maximum limit of the data type, wrapping around to a lower value.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 This can lead to unexpected behavior, such as incorrect memory allocation sizes, potentially leading to buffer overflows or other vulnerabilities.
 
-Example:
+**Example:**
 
-c
-Copy code
-void allocate_buffer(int num_elements) {
-    size_t size = num_elements * sizeof(int);
-    int *buffer = malloc(size); // Integer overflow can lead to insufficient memory allocation
-}
-Mitigation:
+`void allocate_buffer(int num_elements) {`
 
-Perform range checks before performing arithmetic operations.
-Use safe arithmetic libraries or language features that handle large numbers.
-5. Race Conditions
+    `size_t size = num_elements * sizeof(int);`
 
-What Is It?
+    `int *buffer = malloc(size); // Integer overflow can lead to insufficient memory allocation`
+
+`}`
+
+**Mitigation:**
+
+* Perform range checks before performing arithmetic operations.
+* Use safe arithmetic libraries or language features that handle large numbers.
+
+# 5. Race Conditions
+
+**What Is It?**
+
 Race conditions occur when the outcome of a program depends on the timing of uncontrollable events like thread scheduling.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 Attackers can exploit race conditions to manipulate the program's state or achieve unauthorized access by forcing the program into an inconsistent state.
 
-Example:
+**Example:**
 
-c
-Copy code
-void update_file() {
-    FILE *file = fopen("data.txt", "r+");
-    // Race condition: file could be modified by another process between open and write
-    fprintf(file, "Update data");
-    fclose(file);
-}
-Mitigation:
+`void update_file() {`
 
-Use proper synchronization techniques (e.g., mutexes) to protect shared resources.
-Avoid using predictable timing in critical sections of the code.
-6. Uninitialized Memory Access
+    `FILE *file = fopen("data.txt", "r+");`
 
-What Is It?
+    `// Race condition: file could be modified by another process between open and write`
+
+    `fprintf(file, "Update data");`
+
+    `fclose(file);`
+
+`}`
+
+**Mitigation:**
+
+* Use proper synchronization techniques (e.g., mutexes) to protect shared resources.
+* Avoid using predictable timing in critical sections of the code.
+
+# 6. Uninitialized Memory Access
+
+**What Is It?**
+
 Accessing uninitialized memory refers to using variables that have not been assigned a known value before use.
 
-Why Is It Dangerous?
+**Why Is It Dangerous?**
+
 Uninitialized memory can contain garbage values, leading to unpredictable behavior, crashes, or security vulnerabilities if it contains sensitive information.
 
-Example:
+**Example:**
 
-c
-Copy code
-void process_data() {
-    int data;
-    printf("%d", data); // Uninitialized memory access
-}
-Mitigation:
 
-Always initialize variables before use.
-Use tools like Valgrind to detect uninitialized memory access.
+`void process_data() {`
+
+    `int data;`
+
+    `printf("%d", data); // Uninitialized memory access`
+
+`}`
+
+**Mitigation:**
+
+* Always initialize variables before use.
+* Use tools like Valgrind to detect uninitialized memory access.
+
 Conclusion
 
 While C programming offers unparalleled control and efficiency, it also presents unique security challenges. Understanding these vulnerabilities and implementing best practices are crucial for developing secure C applications. By adopting rigorous coding standards, utilizing modern compiler features, and employing security tools, developers can mitigate risks and enhance the robustness of their C programs.

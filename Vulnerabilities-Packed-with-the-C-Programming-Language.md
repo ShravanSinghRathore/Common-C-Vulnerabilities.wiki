@@ -15,13 +15,13 @@ Buffer overflows can lead to arbitrary code execution, where an attacker injects
 
 **Example:**
 
-> `void unsafe_copy(char *src) {`
+`void unsafe_copy(char *src) {`
 
->     `char buffer[10];`
+    `char buffer[10];`
 
->     `strcpy(buffer, src); // No bounds checking`
+    `strcpy(buffer, src); // No bounds checking`
 
-> `}`
+ `}`
 
 **Mitigation:**
 

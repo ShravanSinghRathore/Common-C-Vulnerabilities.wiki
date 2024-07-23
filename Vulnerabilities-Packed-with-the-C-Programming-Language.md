@@ -1,5 +1,5 @@
 
-Introduction
+# Introduction
 
 The C programming language, known for its efficiency and control over system resources, remains a cornerstone of modern software development. Its widespread use spans operating systems, embedded systems, and high-performance applications. However, C's power comes with inherent risks, as its features can also lead to severe vulnerabilities if not handled correctly. This blog delves into the vulnerabilities commonly associated with C programming, highlighting how they arise, their impact, and best practices to mitigate them.
 

@@ -16,6 +16,9 @@ A buffer overflow occurs when more data is written to a buffer than it can hold,
 * Data corruption
 * Application crashes
 
+![image](https://github.com/user-attachments/assets/539c30f2-b87f-4be8-8116-7ae3005eaace)
+
+
 **Example:**
 
 `void unsafe_copy(char *src) {`

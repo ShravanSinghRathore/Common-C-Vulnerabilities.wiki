@@ -151,11 +151,11 @@ Race conditions occur when the outcome of a program depends on the timing of unc
 
 **What Is It?**
 
-Accessing uninitialized memory involves using variables that have not been given a known value before use.
+Accessing uninitialized memory involves using variables that are not given a known value before use.
 
 **Impact:**
 
-* Unpredictable behavior
+* Unpredictable behaviour
 * Data leakage
 
 **Example:**
@@ -296,119 +296,160 @@ Certain C functions, such as gets(), scanf(), and strcat(), are inherently unsaf
 * Buffer overflows
 * Arbitrary code execution
 
-Example:
-3
-c
-Copy code
-void unsafe_input() {
-    char buffer[10];
-    gets(buffer); // Dangerous function, can overflow buffer
-}
-Mitigation:
+**Example:**
 
-Avoid unsafe functions
-Use safer alternatives (e.g., fgets())
-12. Memory Leaks
-What Is It?
+
+`void unsafe_input() {`
+
+    `char buffer[10];`
+
+    `gets(buffer); // Dangerous function, can overflow buffer`
+
+`}`
+
+
+**Mitigation:**
+
+* Avoid unsafe functions
+* Use safer alternatives (e.g., fgets())
+
+# 12. Memory Leaks
+
+**What Is It?**
+
 Memory leaks occur when a program allocates memory but fails to release it, leading to increased memory usage and potential system instability.
 
-Impact:
+**Impact:**
 
-Increased memory usage
-Application crashes
-Example:
+* Increased memory usage
+* Application crashes
 
-c
-Copy code
-void memory_leak_example() {
-    char *data = malloc(100);
-    // Forgot to free the allocated memory
-}
-Mitigation:
+**Example:**
 
-Use memory management tools to detect leaks
-Ensure proper allocation and deallocation practices
-13. Integer Truncation
-What Is It?
-Integer truncation occurs when a value is assigned to a smaller data type, leading to loss of data or unexpected behavior.
 
-Impact:
+`void memory_leak_example() {`
 
-Data loss
-Unexpected behavior
-Example:
+    `char *data = malloc(100);`
 
-c
-Copy code
-void truncate_example(int value) {
-    char small_value = value; // Potential truncation
-}
-Mitigation:
+    `// Forgot to free the allocated memory`
 
-Be mindful of data type conversions
-Perform checks and validations
-14. Insecure Random Number Generation
-What Is It?
+`}`
+
+
+**Mitigation:**
+
+* Use memory management tools to detect leaks
+* Ensure proper allocation and deallocation practices
+
+# 13. Integer Truncation
+
+**What Is It?**
+
+Integer truncation occurs when a value is assigned to a smaller data type, leading to data loss or unexpected behaviour.
+
+**Impact:**
+
+* Data loss
+* Unexpected behaviour
+
+**Example:**
+
+
+`void truncate_example(int value) {`
+
+    `char small_value = value; // Potential truncation`
+
+`}`
+
+**Mitigation:**
+
+* Be mindful of data type conversions
+* Perform checks and validations
+
+# 14. Insecure Random Number Generation
+
+**What Is It?**
+
 Using insecure random number generators can result in predictable outputs, which can be exploited.
 
-Impact:
+**Impact:**
 
-Predictable behavior
-Security vulnerabilities
-Example:
+* Predictable behaviour
+* Security vulnerabilities
 
-c
-Copy code
-void insecure_random() {
-    int num = rand(); // rand() is not cryptographically secure
-}
-Mitigation:
+**Example:**
 
-Use cryptographic libraries for secure random number generation
-Ensure proper seeding of random number generators
-15. Incorrect Permissions Handling
-What Is It?
+
+`void insecure_random() {`
+
+    `int num = rand(); // rand() is not cryptographically secure`
+
+`}`
+
+**Mitigation:**
+
+* Use cryptographic libraries for secure random number generation
+* Ensure proper seeding of random number generators
+
+# 15. Incorrect Permissions Handling
+
+**What Is It?**
+
 Improper handling of file permissions or access controls can lead to unauthorized access or modification of files.
 
-Impact:
+**Impact:**
 
-Unauthorized access
-Data tampering
-Example:
+* Unauthorized access
+* Data tampering
 
-c
-Copy code
-void create_file() {
-    FILE *file = fopen("sensitive_file.txt", "w");
-    // No permission checks, file could be created with improper permissions
-}
-Mitigation:
+**Example:**
 
-Implement proper access control and permission checks
-Use secure file handling practices
-16. Improper Error Handling
 
-What Is It?
-Failing to handle errors properly can lead to unexpected behavior or security issues.
+`void create_file() {`
 
-Impact:
+    `FILE *file = fopen("sensitive_file.txt", "w");`
 
-Application crashes
-Security vulnerabilities
-Example:
+    `// No permission checks, file could be created with improper permissions`
 
-c
-Copy code
-void process_file(const char *filename) {
-    FILE *file = fopen(filename, "r");
-    // No error handling for file opening failure
-    char buffer[100];
-    fread(buffer, sizeof(char), 100, file);
-}
-Mitigation:
+`}`
 
-Implement comprehensive error handling
-Check and handle all possible error conditions
-Conclusion
+**Mitigation:**
+
+* Implement proper access control and permission checks
+* Use secure file-handling practices
+
+# 16. Improper Error Handling
+
+**What Is It?**
+
+Failing to handle errors properly can lead to unexpected behaviour or security issues.
+
+**Impact:**
+
+* Application crashes
+* Security vulnerabilities
+
+**Example:**
+
+
+`void process_file(const char *filename) {`
+
+    `FILE *file = fopen(filename, "r");`
+
+    `// No error handling for file opening failure`
+
+    `char buffer[100];`
+
+    `fread(buffer, sizeof(char), 100, file);`
+
+`}`
+
+**Mitigation:**
+
+* Implement comprehensive error handling
+* Check and handle all possible error conditions
+
+# **Conclusion**
+
 The C programming language, while powerful and versatile, comes with its own set of security challenges. Understanding these vulnerabilities and implementing best practices to mitigate them is essential for developing secure and reliable software. Regular code reviews, using modern tools, and adhering to secure coding standards can help address these vulnerabilities and enhance the overall security of C programs.
 

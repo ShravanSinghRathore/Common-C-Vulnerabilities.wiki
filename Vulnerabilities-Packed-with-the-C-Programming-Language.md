@@ -47,6 +47,9 @@ This vulnerability occurs when user input is used directly in formatting functio
 * Arbitrary code execution
 * Memory disclosure
 
+![image](https://github.com/user-attachments/assets/2a052f21-e915-4607-94ca-0cf0f31a4c7f)
+
+
 **Example:**
 
 
@@ -72,6 +75,9 @@ Use after free happens when a program accesses memory that has already been free
 * Data corruption
 * Crashes
 * Arbitrary code execution
+
+![image](https://github.com/user-attachments/assets/93231b7c-9e98-4adb-800e-cfe542b85163)
+
 
 **Example:**
 
@@ -100,7 +106,10 @@ An integer overflow occurs when an arithmetic operation results in a value that 
 
 * Buffer overflows
 * Data corruption
-* Unexpected behavior
+* Unexpected behaviour
+
+![image](https://github.com/user-attachments/assets/478f37eb-387f-4716-8a2b-57cd87c72812)
+
 
 **Example:**
 

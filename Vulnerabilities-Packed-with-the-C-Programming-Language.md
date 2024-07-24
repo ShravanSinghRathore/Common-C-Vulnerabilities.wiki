@@ -139,6 +139,9 @@ Race conditions occur when the outcome of a program depends on the timing of unc
 * Unauthorized access
 * Inconsistent state
 
+![image](https://github.com/user-attachments/assets/2649aa3b-14b0-439d-95ee-d0bdc88520f5)
+
+
 **Example:**
 
 `void update_file() {`
@@ -169,6 +172,9 @@ Accessing uninitialized memory involves using variables that are not given a kno
 
 * Unpredictable behaviour
 * Data leakage
+
+![image](https://github.com/user-attachments/assets/1494f08f-20cd-43a3-a545-3a751d4cfe55)
+
 
 **Example:**
 

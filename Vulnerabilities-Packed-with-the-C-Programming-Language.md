@@ -173,7 +173,7 @@ Accessing uninitialized memory involves using variables that are not given a kno
 * Unpredictable behaviour
 * Data leakage
 
-![image](https://github.com/user-attachments/assets/1494f08f-20cd-43a3-a545-3a751d4cfe55)
+![C6001QuickFix](https://github.com/user-attachments/assets/d3640209-b7f4-4498-a44f-28a4b6aafe42)
 
 
 **Example:**
@@ -203,6 +203,9 @@ Dereferencing a null pointer involves accessing memory through a pointer that ha
 * Application crashes
 * Denial of service
 
+
+![image](https://github.com/user-attachments/assets/75c80f08-551f-4541-a780-dedf8ab8dd8f)
+
 **Example:**
 
 `void access_data(char *ptr) {`
@@ -227,7 +230,10 @@ Stack smashing occurs when a buffer overflow corrupts the stack, potentially ove
 
 * Arbitrary code execution
 * Application crashes
-* Example:
+
+![image](https://github.com/user-attachments/assets/bf55fd97-0ed8-44e3-ac07-7e960a0674f9)
+
+**Example:**
 
 
 `void vulnerable_function(char *input) {`
@@ -253,7 +259,11 @@ Off-by-one errors occur when an operation or loop iterates one too many or one t
 
 * Data corruption
 * Buffer overflows
-* Example:
+
+![image](https://github.com/user-attachments/assets/f39b45f2-cde9-4986-afc8-c19e03fb97d1)
+
+
+**Example:**
 
 
 `void process_array(int *arr, int size) {`
@@ -276,14 +286,17 @@ Off-by-one errors occur when an operation or loop iterates one too many or one t
 
 **What Is It?**
 
-Failing to check the return values of functions can lead to unnoticed errors and unexpected behavior.
+Failing to check the return values of functions can lead to unnoticed errors and unexpected behaviour.
 
 **Impact:**
 
 * Unhandled errors
 * Application crashes
 
-Example:
+![image](https://github.com/user-attachments/assets/94825e61-99b2-4bef-ae98-1a5632eeb2f3)
+
+
+**Example:**
 
 
 `void read_file(const char *filename) {`
@@ -314,6 +327,9 @@ Certain C functions, such as gets(), scanf(), and strcat(), are inherently unsaf
 * Buffer overflows
 * Arbitrary code execution
 
+![image](https://github.com/user-attachments/assets/e23c573e-ab58-4047-98fa-729e2f6bdcc1)
+
+
 **Example:**
 
 
@@ -341,6 +357,9 @@ Memory leaks occur when a program allocates memory but fails to release it, lead
 
 * Increased memory usage
 * Application crashes
+
+![image](https://github.com/user-attachments/assets/6290aa87-b6f4-4e7f-955b-1876903f6578)
+
 
 **Example:**
 
@@ -370,6 +389,9 @@ Integer truncation occurs when a value is assigned to a smaller data type, leadi
 * Data loss
 * Unexpected behaviour
 
+![image](https://github.com/user-attachments/assets/78a5f49f-50a9-4808-a28b-8cc8b31cc084)
+
+
 **Example:**
 
 
@@ -395,6 +417,9 @@ Using insecure random number generators can result in predictable outputs, which
 * Predictable behaviour
 * Security vulnerabilities
 
+![image](https://github.com/user-attachments/assets/1b7fbe8a-3243-4423-851f-1a34623f9993)
+
+
 **Example:**
 
 
@@ -419,6 +444,9 @@ Improper handling of file permissions or access controls can lead to unauthorize
 
 * Unauthorized access
 * Data tampering
+
+![image](https://github.com/user-attachments/assets/8bff6f3c-524f-435b-9f51-bb8a983d126f)
+
 
 **Example:**
 
@@ -447,6 +475,9 @@ Failing to handle errors properly can lead to unexpected behaviour or security i
 * Application crashes
 * Security vulnerabilities
 
+![image](https://github.com/user-attachments/assets/a051209c-3d6d-40c9-9718-a523219fcf95)
+
+
 **Example:**
 
 
@@ -467,7 +498,13 @@ Failing to handle errors properly can lead to unexpected behaviour or security i
 * Implement comprehensive error handling
 * Check and handle all possible error conditions
 
+
+![image](https://github.com/user-attachments/assets/602661a5-b0df-40ef-ac26-046c70591dfc)
+
+
 # **Conclusion**
 
 The C programming language, while powerful and versatile, comes with its own set of security challenges. Understanding these vulnerabilities and implementing best practices to mitigate them is essential for developing secure and reliable software. Regular code reviews, using modern tools, and adhering to secure coding standards can help address these vulnerabilities and enhance the overall security of C programs.
+
+![image-removebg-preview (89)](https://github.com/user-attachments/assets/c84c07e4-1456-4a43-a43f-89a9253b6557)
 

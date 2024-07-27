@@ -14,11 +14,10 @@ Double free occurs when a program attempts to free the same memory location more
 - Arbitrary code execution
 - Program crashes
 
-![Double Free](https://github.com/user-attachments/assets/1f5e024c-08d8-4641-9287-2181303e02ed)
+IMAGE
 
 **Example:**
 
-```
 void example() {
     char *data = malloc(100);
     free(data);
@@ -32,3 +31,13 @@ void example() {
 * Set pointers to NULL after freeing
 * Use smart pointers or memory management libraries
 * Use tools like Valgrind to detect double free issues
+
+
+
+
+
+
+
+
+
+

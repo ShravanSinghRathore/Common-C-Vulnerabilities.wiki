@@ -97,7 +97,7 @@ Directory traversal, also known as path traversal, allows attackers to access di
 * Data leakage
 * Potential remote code execution
 
-![image](https://github.com/user-attachments/assets/7f884014-68bb-4b31-beda-6fed8d56502a)
+![n7IE91N7bv-removebg-preview](https://github.com/user-attachments/assets/f43e6085-93b8-4fa8-b227-435e429bb31d)
 
 
 
@@ -139,7 +139,8 @@ Null byte injection occurs when an attacker inserts a null character into a stri
 * Unauthorized access
 * Data corruption
 
-![image](https://github.com/user-attachments/assets/5adaf475-59c4-4cd0-bebe-3e534e54add0)
+![image-removebg-preview (4)](https://github.com/user-attachments/assets/fe12b3fd-1df2-4f76-9729-2f81760e5902)
+
 
 
 **Example:**
@@ -178,7 +179,8 @@ Out-of-bounds read occurs when a program reads data beyond the boundaries of all
 * Application crashes
 * Data corruption
 
-![image-removebg-preview (1)](https://github.com/user-attachments/assets/c6025506-fb4b-4078-b70d-35e55646e888)
+![YRZLjD5sv0](https://github.com/user-attachments/assets/47df21a8-0913-422b-b8f3-d1e5da7a171c)
+
 
 
 **Example:**
@@ -215,7 +217,8 @@ Creating temporary files in an insecure manner can allow attackers to perform sy
 * Data tampering
 * Arbitrary code execution
 
-![image](https://github.com/user-attachments/assets/f409a5de-130f-437c-9e15-a6a522342d6f)
+![image-removebg-preview (5)](https://github.com/user-attachments/assets/4d103b28-a356-4923-ab89-07974153618a)
+
 
 
 **Example:**
@@ -254,7 +257,7 @@ Incorrect use of pointers, such as dereferencing null or dangling pointers, can 
 * Data corruption
 * Arbitrary code execution
 
-![image](https://github.com/user-attachments/assets/552a83f7-77b9-40b0-9ec6-3521d333ab72)
+![image](https://github.com/user-attachments/assets/7d399ed2-72ad-4ee5-8710-d559cd1b446a)
 
 
 **Example:**
@@ -295,7 +298,7 @@ Type confusion occurs when a variable is used as a different type than it was or
 * Data corruption
 * Application crashes
 
-![image](https://github.com/user-attachments/assets/ccff46ce-bab1-4452-9bfb-ed7d9c5178b2)
+![image](https://github.com/user-attachments/assets/2a2a28be-9704-4eff-be6e-36e1ade422b6)
 
 
 **Example:**
@@ -340,7 +343,8 @@ Insecure deserialization occurs when untrusted data is used to instantiate objec
 * Data corruption
 * Unauthorized access
 
-![image](https://github.com/user-attachments/assets/294b0e51-6fe1-487d-b94c-b9ed989155c5)
+![QdLXKZmzmZ](https://github.com/user-attachments/assets/debdd25c-f41e-44c5-839b-25bd8b427928)
+
 
 
 **Example:**
@@ -379,7 +383,7 @@ Buffer overflows
 Data corruption
 Application crashes
 
-![image-removebg-preview (2)](https://github.com/user-attachments/assets/391735f2-d96e-468d-aa45-4dbdea675a8e)
+![image](https://github.com/user-attachments/assets/8ed7203f-d99f-4f05-aa61-8a1061193867)
 
 
 **Example:**

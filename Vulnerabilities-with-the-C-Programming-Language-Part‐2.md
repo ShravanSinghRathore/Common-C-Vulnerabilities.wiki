@@ -18,12 +18,14 @@ Double free occurs when a program attempts to free the same memory location more
 
 **Example:**
 
-```c
+```
 void example() {
     char *data = malloc(100);
     free(data);
     free(data); // Double free
 }
+
+
 
 **Mitigation:**
 

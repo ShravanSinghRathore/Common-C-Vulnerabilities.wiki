@@ -19,9 +19,13 @@ IMAGE
 **Example:**
 
 `> void example() {`
+
 `>     char *data = malloc(100);`
+
 `>     free(data);`
+
 `>     free(data); // Double free`
+
 `> }`
 
 

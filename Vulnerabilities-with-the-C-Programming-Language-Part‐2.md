@@ -22,14 +22,14 @@ IMAGE
 
      void example() {
 
-     char *data = malloc(100);
+        char *data = malloc(100);
 
-     free(data);
+        free(data);
 
-     free(data); // Double free
+        free(data); // Double free
 
      }
-
+ 
 
 
 
@@ -62,15 +62,15 @@ IMAGE
 **Example:**
 
 
-`void execute_command(char *input) {`
+     void execute_command(char *input) {
 
-    `char command[256];`
+       char command[256];
+   
+       snprintf(command, sizeof(command), "ls %s", input); // Unsafe
 
-    `snprintf(command, sizeof(command), "ls %s", input); // Unsafe`
+       system(command);  
 
-    `system(command);`
-
-`}`
+     }
 
 
 **Mitigation:**

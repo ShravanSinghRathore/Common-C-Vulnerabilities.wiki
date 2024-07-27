@@ -18,15 +18,15 @@ IMAGE
 
 **Example:**
 
-`> void example() {`
+` void example() {`
 
-`>     char *data = malloc(100);`
+`     char *data = malloc(100);`
 
-`>     free(data);`
+`     free(data);`
 
-`>     free(data); // Double free`
+`     free(data); // Double free`
 
-`> }`
+` }`
 
 
 

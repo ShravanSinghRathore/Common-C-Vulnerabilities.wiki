@@ -37,6 +37,8 @@ IMAGE
 * Use smart pointers or memory management libraries
 * Use tools like Valgrind to detect double free issues
 
+***
+
 
 
 ## 2. Command Injection
@@ -75,5 +77,83 @@ IMAGE
 * Use safer functions (e.g., execvp() instead of system())
 * Implement principle of least privilege
 
+
+***
+
+
+## 3. Race Condition
+
+**What Is It?**
+
+Race conditions occur when the outcome of a program depends on the timing of uncontrollable events, such as thread scheduling. This can lead to inconsistent or unexpected behavior if the timing allows multiple threads or processes to interfere with each other.
+
+**Impact:**
+
+- Data corruption
+- Unauthorized access
+- Inconsistent state
+
+IMAGE
+
+
+**Example:**
+
+
+`void update_file() {`
+
+    `FILE *file = fopen("data.txt", "r+");`
+
+    `// Race condition: file could be modified by another process between open and write`
+
+    `fprintf(file, "Update data");`
+
+    `fclose(file);`
+
+`}`
+
+
+**Mitigation:**
+
+* Use synchronization mechanisms (e.g., mutexes)
+* Avoid predictable timing in critical sections
+* Implement proper locking mechanisms
+
+
+***
+
+
+## 4. Use After Free
+
+**What Is It?**
+
+Use after free occurs when a program continues to access or use memory after it has been freed. This can lead to undefined behavior, including data corruption and arbitrary code execution.
+
+**Impact:**
+
+- Data corruption
+- Crashes
+- Arbitrary code execution
+
+IMAGE
+
+**Example:**
+
+
+`void example() {`
+
+    `char *data = malloc(100);`
+
+    `free(data);`
+
+    `strcpy(data, "This is unsafe"); // Accessing freed memory`
+
+`}`
+
+
+**Mitigation:**
+
+* Set pointers to NULL after freeing
+* Use tools like Valgrind to detect use after free issues
+* Implement safe memory management practices
 
 

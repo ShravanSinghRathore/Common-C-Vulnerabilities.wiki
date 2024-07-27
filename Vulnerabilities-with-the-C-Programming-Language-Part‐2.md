@@ -24,3 +24,9 @@ void example() {
     free(data);
     free(data); // Double free
 }
+
+**Mitigation:**
+
+* Set pointers to NULL after freeing
+* Use smart pointers or memory management libraries
+* Use tools like Valgrind to detect double free issues

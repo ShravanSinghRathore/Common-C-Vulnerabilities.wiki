@@ -344,17 +344,18 @@ IMAGE
 **Example:**
 
 
-_ void read_file(const char *filename) {_
 
-     _FILE *file = fopen(filename, "r");_
+ void read_file(const char *filename) {
 
-     _// Check return value for NULL to handle errors_
+     FILE *file = fopen(filename, "r");
 
-     _char buffer[100];_
+     // Check return value for NULL to handle errors
 
-     _fread(buffer, sizeof(char), 100, file); // No check for errors_
+     char buffer[100];
 
- _}_
+     fread(buffer, sizeof(char), 100, file); // No check for errors
+
+ }
 
 **Mitigation:**
 
@@ -362,3 +363,4 @@ _ void read_file(const char *filename) {_
 * Implement proper error handling
 * Use defensive programming techniques
 
+***

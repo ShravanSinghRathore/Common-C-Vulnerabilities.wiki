@@ -16,7 +16,9 @@ Double free occurs when a program attempts to free the same memory location more
 - Arbitrary code execution
 - Program crashes
 
-IMAGE
+![image-removebg-preview](https://github.com/user-attachments/assets/4ae8cfbc-c6c6-4acc-9c3e-f2a5aafce888)
+
+
 
 **Example:**
 
@@ -55,7 +57,7 @@ Command injection occurs when an attacker is able to execute arbitrary commands 
 - Data theft or corruption
 - System compromise
 
-IMAGE
+![image](https://github.com/user-attachments/assets/3a329df3-daa4-43f5-9003-7aaa47e37841)
 
 
 
@@ -95,7 +97,8 @@ Race conditions occur when the outcome of a program depends on the timing of unc
 - Unauthorized access
 - Inconsistent state
 
-IMAGE
+![image](https://github.com/user-attachments/assets/7f884014-68bb-4b31-beda-6fed8d56502a)
+
 
 
 **Example:**
@@ -136,7 +139,8 @@ Use after free occurs when a program continues to access or use memory after it 
 - Crashes
 - Arbitrary code execution
 
-IMAGE
+![image](https://github.com/user-attachments/assets/5adaf475-59c4-4cd0-bebe-3e534e54add0)
+
 
 **Example:**
 
@@ -174,7 +178,8 @@ A buffer overflow occurs when more data is written to a buffer than it can hold,
 - Data corruption
 - Application crashes
 
-IMAGE
+![image-removebg-preview (1)](https://github.com/user-attachments/assets/c6025506-fb4b-4078-b70d-35e55646e888)
+
 
 **Example:**
 
@@ -209,7 +214,8 @@ Uninitialized memory access occurs when a program uses memory that has not been 
 - Unpredictable behavior
 - Data leakage
 
-IMAGE
+![image](https://github.com/user-attachments/assets/f409a5de-130f-437c-9e15-a6a522342d6f)
+
 
 **Example:**
 
@@ -242,7 +248,8 @@ Dereferencing a null pointer occurs when a program attempts to access memory thr
 - Application crashes
 - Denial of service
 
-IMAGE
+![image](https://github.com/user-attachments/assets/552a83f7-77b9-40b0-9ec6-3521d333ab72)
+
 
 **Example:**
 
@@ -273,7 +280,8 @@ Stack smashing occurs when a buffer overflow corrupts the stack, potentially ove
 - Arbitrary code execution
 - Application crashes
 
-IMAGE
+![image](https://github.com/user-attachments/assets/ccff46ce-bab1-4452-9bfb-ed7d9c5178b2)
+
 
 **Example:**
 
@@ -306,7 +314,8 @@ Off-by-one errors occur when an operation or loop iterates one too many or one t
 - Data corruption
 - Buffer overflows
 
-IMAGE
+![image](https://github.com/user-attachments/assets/294b0e51-6fe1-487d-b94c-b9ed989155c5)
+
 
 **Example:**
 
@@ -341,7 +350,8 @@ Failing to check the return values of functions can lead to unnoticed errors and
 - Unhandled errors
 - Application crashes
 
-IMAGE
+![image-removebg-preview (2)](https://github.com/user-attachments/assets/391735f2-d96e-468d-aa45-4dbdea675a8e)
+
 
 **Example:**
 

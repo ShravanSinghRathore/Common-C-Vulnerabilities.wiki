@@ -97,7 +97,7 @@ Directory traversal, also known as path traversal, allows attackers to access di
 * Data leakage
 * Potential remote code execution
 
-![n7IE91N7bv-removebg-preview](https://github.com/user-attachments/assets/f43e6085-93b8-4fa8-b227-435e429bb31d)
+![1LbBotoKWC](https://github.com/user-attachments/assets/646c27b0-adc9-46a3-a9eb-0645a0444595)
 
 
 

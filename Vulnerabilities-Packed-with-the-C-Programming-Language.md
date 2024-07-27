@@ -139,7 +139,8 @@ Race conditions occur when the outcome of a program depends on the timing of unc
 * Unauthorized access
 * Inconsistent state
 
-![image](https://github.com/user-attachments/assets/2649aa3b-14b0-439d-95ee-d0bdc88520f5)
+![image-removebg-preview (3)](https://github.com/user-attachments/assets/99a04e7e-ba07-4a85-a224-825b473a1ec6)
+
 
 
 **Example:**

@@ -39,10 +39,41 @@ IMAGE
 
 
 
+## 2. Command Injection
+
+**What Is It?**
+
+Command injection occurs when an attacker is able to execute arbitrary commands on the host operating system via a vulnerable application.
+
+**Impact:**
+
+- Arbitrary command execution
+- Data theft or corruption
+- System compromise
+
+IMAGE
 
 
 
+**Example:**
 
+
+`void execute_command(char *input) {`
+
+    `char command[256];`
+
+    `snprintf(command, sizeof(command), "ls %s", input); // Unsafe`
+
+    `system(command);`
+
+`}`
+
+
+**Mitigation:**
+
+* Validate and sanitize user inputs
+* Use safer functions (e.g., execvp() instead of system())
+* Implement principle of least privilege
 
 
 

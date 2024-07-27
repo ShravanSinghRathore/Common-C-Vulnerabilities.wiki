@@ -4,7 +4,7 @@ The **C programming language**, known for its efficiency and control over system
 
 ***
 
-## 1. Double Free
+## 17. Double Free
 
 **What Is It?**
 
@@ -45,7 +45,7 @@ Double free occurs when a program attempts to free the same memory location more
 
 
 
-## 2. Command Injection
+## 18. Command Injection
 
 **What Is It?**
 
@@ -85,7 +85,7 @@ Command injection occurs when an attacker is able to execute arbitrary commands 
 ***
 
 
-## 3. Directory Traversal
+## 19. Directory Traversal
 
 **What Is It?**
 
@@ -127,7 +127,7 @@ Directory traversal, also known as path traversal, allows attackers to access di
 ***
 
 
-## 4. Null Byte Injection
+## 20. Null Byte Injection
 
 **What Is It?**
 
@@ -166,7 +166,7 @@ Null byte injection occurs when an attacker inserts a null character into a stri
 ***
 
 
-## 5. Out-of-Bounds Read
+## 21. Out-of-Bounds Read
 
 **What Is It?**
 
@@ -203,7 +203,7 @@ Out-of-bounds read occurs when a program reads data beyond the boundaries of all
 
 ***
 
-## 6. Insecure Temporary File Creation
+## 22. Insecure Temporary File Creation
 
 **What Is It?**
 
@@ -242,7 +242,7 @@ Creating temporary files in an insecure manner can allow attackers to perform sy
 
 ***
 
-## 7. Incorrect Use of Pointers
+## 23. Incorrect Use of Pointers
 
 **What Is It?**
 
@@ -283,7 +283,7 @@ Incorrect use of pointers, such as dereferencing null or dangling pointers, can 
 
 ***
 
-## 8. Type Confusion
+## 24. Type Confusion
 
 **What Is It?**
 
@@ -328,7 +328,7 @@ Type confusion occurs when a variable is used as a different type than it was or
 
 ***
 
-## 9. Insecure Deserialization
+## 25. Insecure Deserialization
 
 **What Is It?**
 
@@ -367,7 +367,7 @@ Insecure deserialization occurs when untrusted data is used to instantiate objec
 
 ***
 
-## 10. Incorrect String Termination
+## 26. Incorrect String Termination
 
 **What Is It?**
 

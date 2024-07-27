@@ -101,17 +101,17 @@ IMAGE
 **Example:**
 
 
-`void update_file() {`
+     void update_file() {
 
-    `FILE *file = fopen("data.txt", "r+");`
+       FILE *file = fopen("data.txt", "r+");
 
-    `// Race condition: file could be modified by another process between open and write`
+       // Race condition: file could be modified by another process between open and write
 
-    `fprintf(file, "Update data");`
+       fprintf(file, "Update data");
 
-    `fclose(file);`
+       fclose(file);
 
-`}`
+     }
 
 
 **Mitigation:**
@@ -141,15 +141,15 @@ IMAGE
 **Example:**
 
 
-`void example() {`
+     void example() {
 
-    `char *data = malloc(100);`
+       char *data = malloc(100);
 
-    `free(data);`
+       free(data);
 
-    `strcpy(data, "This is unsafe"); // Accessing freed memory`
+       strcpy(data, "This is unsafe"); // Accessing freed memory
 
-`}`
+     }
 
 
 **Mitigation:**
@@ -179,13 +179,13 @@ IMAGE
 **Example:**
 
 
-`void unsafe_copy(char *src) {`
+     void unsafe_copy(char *src) {
 
-    `char buffer[10];`
+       char buffer[10];
 
-    `strcpy(buffer, src); // No bounds checking`
+       strcpy(buffer, src); // No bounds checking
 
-`}`
+     }
 
 
 **Mitigation:**
@@ -214,13 +214,13 @@ IMAGE
 **Example:**
 
 
-void process_data() {
+     void process_data() {
 
-    int data;
+       int data;
 
-    printf("%d", data); // Uninitialized memory access
+       printf("%d", data); // Uninitialized memory access
 
-}
+     }
 
 **Mitigation:**
 
@@ -247,11 +247,11 @@ IMAGE
 **Example:**
 
 
-`void access_data(char *ptr) {`
+     void access_data(char *ptr) {
 
-    `printf("%s", ptr); // If ptr is NULL, this will cause a crash`
+         printf("%s", ptr); // If ptr is NULL, this will cause a crash
 
-`}`
+     }
 
 **Mitigation:**
 
@@ -278,13 +278,13 @@ IMAGE
 **Example:**
 
 
-`void vulnerable_function(char *input) {`
+     void vulnerable_function(char *input) {
 
-    `char buffer[100];`
+         char buffer[100];
 
-    `strcpy(buffer, input); // Potential stack smashing`
+         strcpy(buffer, input); // Potential stack smashing
 
-`}`
+     }
 
 **Mitigation:**
 
@@ -311,15 +311,15 @@ IMAGE
 **Example:**
 
 
-`void process_array(int *arr, int size) {`
+     void process_array(int *arr, int size) {
 
-    `for (int i = 0; i <= size; i++) { // Off-by-one error`
+           for (int i = 0; i <= size; i++) { // Off-by-one error
 
-        `printf("%d\n", arr[i]);`
+           printf("%d\n", arr[i]);
 
-    `}`
+        }
 
-`}`
+       }
 
 **Mitigation:**
 
@@ -347,17 +347,17 @@ IMAGE
 
 
 
- void read_file(const char *filename) {
+     void read_file(const char *filename) {
 
-     FILE *file = fopen(filename, "r");
+       FILE *file = fopen(filename, "r");
 
-     // Check return value for NULL to handle errors
+       // Check return value for NULL to handle errors
 
-     char buffer[100];
+       char buffer[100];
 
-     fread(buffer, sizeof(char), 100, file); // No check for errors
+       fread(buffer, sizeof(char), 100, file); // No check for errors
 
- }
+    }
 
 **Mitigation:**
 

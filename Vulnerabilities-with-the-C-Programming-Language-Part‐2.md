@@ -344,12 +344,17 @@ IMAGE
 **Example:**
 
 
-`void read_file(const char *filename) {`
-    `FILE *file = fopen(filename, "r");`
-    `// Check return value for NULL to handle errors`
-    `char buffer[100];`
-    `fread(buffer, sizeof(char), 100, file); // No check for errors`
-`}`
+> void read_file(const char *filename) {
+
+>     FILE *file = fopen(filename, "r");
+
+>     // Check return value for NULL to handle errors
+
+>     char buffer[100];
+
+>     fread(buffer, sizeof(char), 100, file); // No check for errors
+
+> }
 
 **Mitigation:**
 

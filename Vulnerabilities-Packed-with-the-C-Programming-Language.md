@@ -21,13 +21,13 @@ A buffer overflow occurs when more data is written to a buffer than it can hold,
 
 **Example:**
 
-`void unsafe_copy(char *src) {
+void unsafe_copy(char *src) {
 
     char buffer[10];
 
     strcpy(buffer, src); // No bounds checking
 
-}`
+}
 
 **Mitigation:**
 

@@ -85,17 +85,17 @@ Command injection occurs when an attacker is able to execute arbitrary commands 
 ***
 
 
-## 3. Race Condition
+## 3. Directory Traversal
 
 **What Is It?**
 
-Race conditions occur when the outcome of a program depends on the timing of uncontrollable events, such as thread scheduling. This can lead to inconsistent or unexpected behavior if the timing allows multiple threads or processes to interfere with each other.
+Directory traversal, also known as path traversal, allows attackers to access directories and files stored outside the web root folder.
 
 **Impact:**
 
-- Data corruption
-- Unauthorized access
-- Inconsistent state
+* Unauthorized access to files
+* Data leakage
+* Potential remote code execution
 
 ![image](https://github.com/user-attachments/assets/7f884014-68bb-4b31-beda-6fed8d56502a)
 
@@ -104,40 +104,40 @@ Race conditions occur when the outcome of a program depends on the timing of unc
 **Example:**
 
 
-     void update_file() {
+     void open_file(char *filename) {
 
-       FILE *file = fopen("data.txt", "r+");
+      char path[256];
 
-       // Race condition: file could be modified by another process between open and write
+      snprintf(path, sizeof(path), "/var/www/html/%s", filename); // Unsafe
 
-       fprintf(file, "Update data");
+      FILE *file = fopen(path, "r");
 
-       fclose(file);
+      // Potential directory traversal
 
      }
 
 
 **Mitigation:**
 
-* Use synchronization mechanisms (e.g., mutexes)
-* Avoid predictable timing in critical sections
-* Implement proper locking mechanisms
+* Validate and sanitize file paths
+* Use secure APIs for file handling
+* Implement access controls and restrict file permissions
 
 
 ***
 
 
-## 4. Use After Free
+## 4. Null Byte Injection
 
 **What Is It?**
 
-Use after free occurs when a program continues to access or use memory after it has been freed. This can lead to undefined behavior, including data corruption and arbitrary code execution.
+Null byte injection occurs when an attacker inserts a null character into a string, prematurely terminating it and potentially bypassing input validation.
 
 **Impact:**
 
-- Data corruption
-- Crashes
-- Arbitrary code execution
+* Input validation bypass
+* Unauthorized access
+* Data corruption
 
 ![image](https://github.com/user-attachments/assets/5adaf475-59c4-4cd0-bebe-3e534e54add0)
 
@@ -145,38 +145,38 @@ Use after free occurs when a program continues to access or use memory after it 
 **Example:**
 
 
-     void example() {
+     void process_input(char *input) {
 
-       char *data = malloc(100);
+      char buffer[100];
 
-       free(data);
+      strncpy(buffer, input, sizeof(buffer) - 1);
 
-       strcpy(data, "This is unsafe"); // Accessing freed memory
+      buffer[sizeof(buffer) - 1] = '\0'; // Null byte injection can bypass checks
 
      }
 
 
 **Mitigation:**
 
-* Set pointers to NULL after freeing
-* Use tools like Valgrind to detect use after free issues
-* Implement safe memory management practices
+* Properly validate and sanitize all user inputs
+* Use secure string handling functions
+* Implement comprehensive input validation
 
 
 ***
 
 
-## 5. Buffer Overflow
+## 5. Out-of-Bounds Read
 
 **What Is It?**
 
-A buffer overflow occurs when more data is written to a buffer than it can hold, causing the excess data to overwrite adjacent memory. This can lead to various security issues, including data corruption and arbitrary code execution.
+Out-of-bounds read occurs when a program reads data beyond the boundaries of allocated memory, leading to information disclosure or crashes.
 
 **Impact:**
 
-- Arbitrary code execution
-- Data corruption
-- Application crashes
+* Information disclosure
+* Application crashes
+* Data corruption
 
 ![image-removebg-preview (1)](https://github.com/user-attachments/assets/c6025506-fb4b-4078-b70d-35e55646e888)
 
@@ -184,35 +184,36 @@ A buffer overflow occurs when more data is written to a buffer than it can hold,
 **Example:**
 
 
-     void unsafe_copy(char *src) {
+     void read_data(char *buffer, int index) {
 
-       char buffer[10];
+      char data[10];
 
-       strcpy(buffer, src); // No bounds checking
+      data[index] = buffer[index]; // Out-of-bounds read if index is not checked
 
-     }
+      }
 
 
 **Mitigation:**
 
-* Use safer functions (e.g., strncpy(), snprintf())
 * Implement bounds checking
-* Use compiler protections like stack canaries
+* Use safer functions for memory access
+* Employ static analysis tools to detect out-of-bounds access
 
 
 
 ***
 
-## 6. Uninitialized Memory Access
+## 6. Insecure Temporary File Creation
 
 **What Is It?**
 
-Uninitialized memory access occurs when a program uses memory that has not been initialized with a known value. This can lead to unpredictable behavior and potential security issues.
+Creating temporary files in an insecure manner can allow attackers to perform symlink attacks, resulting in unauthorized file access or modification.
 
 **Impact:**
 
-- Unpredictable behavior
-- Data leakage
+* Unauthorized file access
+* Data tampering
+* Arbitrary code execution
 
 ![image](https://github.com/user-attachments/assets/f409a5de-130f-437c-9e15-a6a522342d6f)
 
@@ -220,33 +221,38 @@ Uninitialized memory access occurs when a program uses memory that has not been 
 **Example:**
 
 
-     void process_data() {
+     void create_temp_file() {
+    
+      char tmp_filename[] = "/tmp/tempfileXXXXXX";
 
-       int data;
+      int fd = mkstemp(tmp_filename); // Potentially insecure
 
-       printf("%d", data); // Uninitialized memory access
+      write(fd, "data", 4);
 
-     }
+      close(fd);
+           
+      }
 
 **Mitigation:**
 
-* Always initialize variables before use
-* Use memory analysis tools like Valgrind
-* Implement initialization practices in code reviews
+* Use secure functions for creating temporary files (e.g., mkstemp())
+* Ensure proper file permissions
+* Avoid predictable filenames
 
 
 ***
 
-## 7. Null Pointer Dereference
+## 7. Incorrect Use of Pointers
 
 **What Is It?**
 
-Dereferencing a null pointer occurs when a program attempts to access memory through a pointer that has not been initialized or assigned a valid address. This often results in application crashes or undefined behavior.
+Incorrect use of pointers, such as dereferencing null or dangling pointers, can lead to undefined behavior, crashes, and security vulnerabilities.
 
 **Impact:**
 
-- Application crashes
-- Denial of service
+* Application crashes
+* Data corruption
+* Arbitrary code execution
 
 ![image](https://github.com/user-attachments/assets/552a83f7-77b9-40b0-9ec6-3521d333ab72)
 
@@ -254,31 +260,40 @@ Dereferencing a null pointer occurs when a program attempts to access memory thr
 **Example:**
 
 
-     void access_data(char *ptr) {
+     void process_data(int *data) {
 
-         printf("%s", ptr); // If ptr is NULL, this will cause a crash
+       if (data != NULL) {
 
-     }
+        // Use data
+
+        }
+
+        // Dereferencing dangling pointer
+
+       int value = *data;
+
+       }
 
 **Mitigation:**
 
-* Check for null pointers before dereferencing
-* Use static analysis tools
-* Implement proper error handling and validation
+* Initialize pointers properly
+* Check pointers before dereferencing
+* Use smart pointers or memory management libraries
 
 
 ***
 
-## 8. Stack Smashing
+## 8. Type Confusion
 
 **What Is It?**
 
-Stack smashing occurs when a buffer overflow corrupts the stack, potentially overwriting the return address and executing arbitrary code. This can compromise the control flow of a program.
+Type confusion occurs when a variable is used as a different type than it was originally intended, leading to unexpected behavior and vulnerabilities.
 
 **Impact:**
 
-- Arbitrary code execution
-- Application crashes
+* Arbitrary code execution
+* Data corruption
+* Application crashes
 
 ![image](https://github.com/user-attachments/assets/ccff46ce-bab1-4452-9bfb-ed7d9c5178b2)
 
@@ -286,33 +301,44 @@ Stack smashing occurs when a buffer overflow corrupts the stack, potentially ove
 **Example:**
 
 
-     void vulnerable_function(char *input) {
+     void process_data(void *data, int type) {
 
-         char buffer[100];
+       if (type == 1) {
 
-         strcpy(buffer, input); // Potential stack smashing
+        int *int_data = (int *)data;
 
-     }
+        // Process int data
+
+       } else {
+
+        char *char_data = (char *)data;
+
+        // Process char data
+
+       }
+
+      }
 
 **Mitigation:**
 
-* Use stack canaries and other compiler protections
-* Avoid unsafe functions like strcpy()
-* Implement secure coding practices
+* Use explicit type casting with caution
+* Implement proper type checks
+* Employ static analysis tools to detect type confusion issues
 
 
 ***
 
-## 9. Off-by-One Errors
+## 9. Insecure Deserialization
 
 **What Is It?**
 
-Off-by-one errors occur when an operation or loop iterates one too many or one too few times, which can lead to buffer overflows, underflows, or other unintended behavior.
+Insecure deserialization occurs when untrusted data is used to instantiate objects, leading to potential code execution or data tampering.
 
 **Impact:**
 
-- Data corruption
-- Buffer overflows
+* Arbitrary code execution
+* Data corruption
+* Unauthorized access
 
 ![image](https://github.com/user-attachments/assets/294b0e51-6fe1-487d-b94c-b9ed989155c5)
 
@@ -320,11 +346,13 @@ Off-by-one errors occur when an operation or loop iterates one too many or one t
 **Example:**
 
 
-     void process_array(int *arr, int size) {
+     void deserialize_data(char *input) {
 
-           for (int i = 0; i <= size; i++) { // Off-by-one error
+       // Insecure deserialization logic
 
-           printf("%d\n", arr[i]);
+       MyObject *obj = (MyObject *)malloc(sizeof(MyObject));
+
+       memcpy(obj, input, sizeof(MyObject));
 
         }
 
@@ -332,23 +360,24 @@ Off-by-one errors occur when an operation or loop iterates one too many or one t
 
 **Mitigation:**
 
-* Carefully review loop boundaries
-* Use automated tools to check for boundary issues
-* Implement rigorous testing and validation
+* Validate and sanitize deserialized data
+* Use secure serialization/deserialization libraries
+* Implement strict input validation
 
 
 ***
 
-## 10. Unchecked Return Values
+## 10. Incorrect String Termination
 
 **What Is It?**
 
-Failing to check the return values of functions can lead to unnoticed errors and unexpected behavior, as errors are not properly handled or addressed.
+Failing to properly terminate strings can lead to buffer overflows, data corruption, and security vulnerabilities.
 
 **Impact:**
 
-- Unhandled errors
-- Application crashes
+Buffer overflows
+Data corruption
+Application crashes
 
 ![image-removebg-preview (2)](https://github.com/user-attachments/assets/391735f2-d96e-468d-aa45-4dbdea675a8e)
 
@@ -357,22 +386,26 @@ Failing to check the return values of functions can lead to unnoticed errors and
 
 
 
-     void read_file(const char *filename) {
-
-       FILE *file = fopen(filename, "r");
-
-       // Check return value for NULL to handle errors
+     void process_string(char *input) {
 
        char buffer[100];
 
-       fread(buffer, sizeof(char), 100, file); // No check for errors
+       strncpy(buffer, input, sizeof(buffer) - 1);
 
-    }
+       // Forgot to add null terminator
+
+      }
 
 **Mitigation:**
 
-* Always check function return values
-* Implement proper error handling
-* Use defensive programming techniques
+* Ensure proper string termination
+* Use safer string handling functions
+* Employ static analysis tools to detect string handling issues
+
+***
+
+## **Conclusion**
+
+The C programming language, while powerful and versatile, comes with its own set of security challenges. Understanding these vulnerabilities and implementing best practices to mitigate them is essential for developing secure and reliable software. Regular code reviews, using modern tools, and adhering to secure coding standards can help address these vulnerabilities and enhance the overall security of C programs.
 
 ***
